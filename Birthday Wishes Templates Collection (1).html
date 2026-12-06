@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জন্মদিনের বিশেষ উইশ টেমপ্লেট কালেকশন</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Great+Vibes&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+        .font-stylish-bn {
+            font-family: 'Galada', cursive;
+        }
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+        .theme-lover {
+            background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 45%, #fdf2f8 100%);
+        }
+        .theme-parents {
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 45%, #fff7ed 100%);
+        }
+        .theme-friends {
+            background: linear-gradient(180deg, #eff6ff 0%, #e0e7ff 45%, #f5f3ff 100%);
+        }
+        .card-elevated {
+            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.14);
+        }
+    </style>
+</head>
+<body class="theme-lover text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Main Template Container -->
+    <main class="max-w-2xl w-full mx-auto px-4 py-8 sm:py-12 space-y-8 flex-grow">
+
+        <!-- Hero Card -->
+        <section id="hero-card" class="card-elevated bg-white/95 backdrop-blur-lg rounded-[2rem] p-6 sm:p-9 border border-rose-200 text-center space-y-4">
+            <span id="template-badge" class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
+                <i class="fas fa-heart"></i> রোমান্টিক স্পেশাল টেমপ্লেট
+            </span>
+
+            <p id="script-sub" class="font-script text-3xl sm:text-4xl text-rose-500">Happy Birthday My Love</p>
+
+            <h1 id="main-heading" class="font-stylish-bn text-3xl sm:text-5xl text-rose-800 leading-snug">
+                শুভ জন্মদিন আমার প্রিয় মানুষ ❤️
+            </h1>
+
+            <p id="sub-tagline" class="text-sm sm:text-base text-slate-600 max-w-md mx-auto">
+                তোমার হাসি আর ভালোবাসায় আমার প্রতিটি দিন হোক আরও রঙিন ও সুন্দর।
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="celebrateAndPlaySong()" class="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-lg transition active:scale-95 cursor-pointer">
+                    <i id="song-btn-icon" class="fas fa-music"></i>
+                    <span id="song-btn-label">তোমার জন্য ছোট্ট গান প্লে করুন</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Hidden Admin Control Panel (Unlocked by 5 clicks on footer designer text) -->
+        <section id="quick-edit-box" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-user-shield text-rose-600"></i>
+                    <span>অ্যাডমিন প্যানেল (হোম পেজ আপডেট ও লিংক)</span>
+                </h2>
+                <button type="button" onclick="toggleQuickEdit()" class="text-slate-400 hover:text-slate-700 cursor-pointer">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Admin Category Selector -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">ক্যাটাগরি সিলেক্ট করুন</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button id="admin-cat-lover" type="button" onclick="selectAdminCategory('lover')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white shadow transition active:scale-95 cursor-pointer">
+                        ❤️ প্রেমিক-প্রেমিকা
+                    </button>
+                    <button id="admin-cat-parents" type="button" onclick="selectAdminCategory('parents')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition active:scale-95 cursor-pointer">
+                        👑 মা-বাবা
+                    </button>
+                    <button id="admin-cat-friends" type="button" onclick="selectAdminCategory('friends')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-100 text-indigo-900 hover:bg-indigo-200 transition active:scale-95 cursor-pointer">
+                        🎉 বন্ধু-বান্ধব
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">যাকে উইশ করবেন তার নাম</label>
+                    <input id="custom-to-name" type="text" placeholder="যেমন: প্রিয় বন্ধু / আম্মু-আব্বু / জান" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">আপনার নাম</label>
+                    <input id="custom-from-name" type="text" placeholder="আপনার নাম লিখুন" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-300">
+                </div>
+            </div>
+
+            <!-- 3 Compressed Photos Upload for Home Page -->
+            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5">
+                <label class="block text-xs font-bold text-slate-700">📸 হোম পেজের ৩টি ছবি আপলোড (অটো ছোট সাইজে কম্প্রেস হবে)</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="bg-white p-2 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] font-bold text-slate-700 mb-1">১ম ছবি</span>
+                        <input type="file" accept="image/*" onchange="handleMomentPhotoUpload(event, 0)" class="w-full text-[11px] text-slate-600 cursor-pointer">
+                    </div>
+                    <div class="bg-white p-2 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] font-bold text-slate-700 mb-1">২য় ছবি</span>
+                        <input type="file" accept="image/*" onchange="handleMomentPhotoUpload(event, 1)" class="w-full text-[11px] text-slate-600 cursor-pointer">
+                    </div>
+                    <div class="bg-white p-2 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] font-bold text-slate-700 mb-1">৩য় ছবি</span>
+                        <input type="file" accept="image/*" onchange="handleMomentPhotoUpload(event, 2)" class="w-full text-[11px] text-slate-600 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">শুভেচ্ছা বার্তা</label>
+                <textarea id="custom-letter" rows="3" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-300"></textarea>
+            </div>
+            <button type="button" onclick="applyCustomTemplateData()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-2.5 rounded-xl shadow transition cursor-pointer">
+                হোম পেজে আপডেট ও লিংক তৈরি করুন
+            </button>
+
+            <!-- Generated Shareable Link Box -->
+            <div id="generated-link-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+                <label class="block text-xs font-bold text-slate-700">
+                    <i class="fas fa-link text-emerald-600 mr-1"></i> এই ক্যাটাগরি ও উইশের আলাদা লিংক:
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="generated-share-url" type="text" readonly class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-700 font-mono focus:outline-none">
+                    <button type="button" onclick="copyGeneratedLink()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer shrink-0">
+                        <i class="fas fa-copy mr-1"></i> লিংক কপি
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 Memories / Moments Section -->
+        <section class="space-y-6">
+            <div class="text-center space-y-1">
+                <span id="moments-kicker" class="text-xs font-bold uppercase tracking-wider text-rose-500">বিশেষ মুহূর্ত</span>
+                <h2 id="moments-title" class="font-stylish-bn text-2xl sm:text-3xl text-slate-800">ভালোবাসার কিছু স্মৃতি</h2>
+            </div>
+
+            <div id="moments-list" class="space-y-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Wish Letter Card -->
+        <section class="card-elevated bg-white/95 backdrop-blur-lg rounded-[2rem] p-6 sm:p-8 border border-slate-200/80 space-y-4">
+            <div class="flex items-center gap-2 text-slate-800">
+                <i id="letter-icon" class="fas fa-envelope-open-text text-xl text-rose-500"></i>
+                <h3 id="letter-title" class="font-stylish-bn text-2xl sm:text-3xl">মনের গভীর থেকে শুভেচ্ছা</h3>
+            </div>
+
+            <p id="letter-body" class="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line font-medium"></p>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between flex-wrap gap-2">
+                <span id="letter-tag" class="text-xs font-bold text-rose-500">শুভকামনা রইল</span>
+                <p class="text-sm sm:text-base font-bold text-slate-800">
+                    ইতি, <span id="sender-name-display">আপনার প্রিয়জন</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- WhatsApp Share Wish Box -->
+        <section id="share-banner" class="rounded-3xl p-6 text-center text-white shadow-xl bg-gradient-to-r from-rose-600 to-pink-600 space-y-3">
+            <h4 class="text-base sm:text-lg font-bold">এই শুভেচ্ছাটি সরাসরি WhatsApp-এ পাঠাতে চান?</h4>
+            <p class="text-xs sm:text-sm text-white/90">নিচের বাটনে ক্লিক করে জন্মদিনের শুভেচ্ছা বার্তাটি শেয়ার করুন।</p>
+            <div class="pt-1">
+                <a id="wa-share-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="return shareWishOnWhatsApp(event)" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-lg transition active:scale-95">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>WhatsApp-এ শুভেচ্ছা পাঠান</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Credit (5 clicks unlocks Admin Panel) -->
+    <footer class="text-center py-8 px-4">
+        <p onclick="handleFooterSecretClick()" class="inline-block text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 select-none cursor-pointer py-2 px-4 rounded-full transition">
+            টেমপ্লেট মেকার ডিজাইনার Mohammed Faisal
+        </p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 text-center">
+        আপডেট হয়েছে!
+    </div>
+
+    <script>
+        // Template definitions for Lover, Parents, and Friends
+        const templatesConfig = {
+            lover: {
+                bodyClass: "theme-lover",
+                badgeText: "❤️ প্রেমিক-প্রেমিকা স্পেশাল টেমপ্লেট",
+                badgeClass: "inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700",
+                scriptText: "Happy Birthday My Love",
+                scriptClass: "font-script text-3xl sm:text-4xl text-rose-500",
+                headingText: "শুভ জন্মদিন আমার প্রিয়তমা ❤️",
+                headingClass: "font-stylish-bn text-3xl sm:text-5xl text-rose-800 leading-snug",
+                tagline: "তোমার হাসি আর ভালোবাসায় আমার প্রতিটি দিন হোক আরও রঙিন ও সুন্দর।",
+                buttonClass: "inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-lg transition active:scale-95 cursor-pointer",
+                bannerClass: "rounded-3xl p-6 text-center text-white shadow-xl bg-gradient-to-r from-rose-600 to-pink-600 space-y-3",
+                momentsKicker: "আমাদের ভালোবাসা",
+                momentsTitle: "একসাথে কাটানো মিষ্টি মুহূর্ত",
+                letterTitle: "তোমার জন্য আমার মনের কথা",
+                letterTag: "চিরকাল তোমার পাশে ❤️",
+                defaultTo: "আমার প্রিয়তমা",
+                defaultFrom: "তোমারই প্রিয়জন",
+                letterBody: "আজ তোমার জন্মদিনে মহান আল্লাহর কাছে একটাই দোয়া—তুমি সবসময় সুস্থ থাকো, হাসিখুশি থাকো আর সারাজীবন এভাবেই আমার পাশে থেকো।\n\nতোমার প্রতিটি হাসি আমার জীবনের সবচেয়ে বড় প্রাপ্তি। শুভ জন্মদিন, ভালোবাসা! ❤️",
+                moments: [
+                    {
+                        img: "https://placehold.co/600x420/ffe4e6/be123c?text=First+Smile+%26+Love",
+                        caption: "তোমার প্রথম হাসিটাই আমার হৃদয়ে চিরস্থায়ী হয়ে আছে ❤️"
+                    },
+                    {
+                        img: "https://placehold.co/600x420/fce7f3/9d174d?text=Sweet+Memories",
+                        caption: "হাত ধরে একসাথে পথচলার প্রতিটি মুহূর্ত স্বপ্নের মতো ✨"
+                    },
+                    {
+                        img: "https://placehold.co/600x420/fff1f2/be123c?text=Forever+Together",
+                        caption: "সুখে-দুঃখে সারাজীবন এভাবেই পাশে থাকতে চাই 🌸"
+                    }
+                ],
+                notes: [523.25, 659.25, 783.99, 659.25, 880.00, 783.99]
+            },
+            parents: {
+                bodyClass: "theme-parents",
+                badgeText: "👑 মা-বাবা সম্মান ও ভালোবাসা টেমপ্লেট",
+                badgeClass: "inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900",
+                scriptText: "Happy Birthday Dear Parents",
+                scriptClass: "font-script text-3xl sm:text-4xl text-amber-600",
+                headingText: "শুভ জন্মদিন আমার শ্রদ্ধেয় মা-বাবা 🌸",
+                headingClass: "font-stylish-bn text-3xl sm:text-5xl text-amber-900 leading-snug",
+                tagline: "আপনাদের দোয়া ও ত্যাগেই আজ আমি এই পর্যন্ত আসতে পেরেছি।",
+                buttonClass: "inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-lg transition active:scale-95 cursor-pointer",
+                bannerClass: "rounded-3xl p-6 text-center text-white shadow-xl bg-gradient-to-r from-amber-600 to-orange-600 space-y-3",
+                momentsKicker: "আশীর্বাদের ছায়া",
+                momentsTitle: "আপনাদের স্নেহের কিছু স্মৃতি",
+                letterTitle: "মা-বাবার জন্য আন্তরিক দোয়া ও শ্রদ্ধা",
+                letterTag: "সন্তানের পক্ষ থেকে দোয়া ও ভালোবাসা 🙏",
+                defaultTo: "শ্রদ্ধেয় মা-বাবা",
+                defaultFrom: "আপনাদের সন্তান",
+                letterBody: "জন্মদিনের এই পবিত্র দিনে মহান রাব্বুল আলামিনের কাছে আপনাদের দীর্ঘায়ু, সুস্থতা ও শান্তিময় জীবন কামনা করি।\n\nআপনাদের ছায়া আমাদের মাথার ওপর চিরকাল অটুট থাকুক। শুভ জন্মদিন! 🌼",
+                moments: [
+                    {
+                        img: "https://placehold.co/600x420/fef3c7/92400e?text=Blessings+of+Parents",
+                        caption: "আপনাদের দোয়াই আমার জীবনের সবচেয়ে বড় শক্তি 🙏"
+                    },
+                    {
+                        img: "https://placehold.co/600x420/ffedd5/9a3412?text=Warm+Family+Moments",
+                        caption: "পরিবারের প্রতিটি আনন্দের পেছনে আপনাদের ত্যাগ জড়িয়ে আছে 🌼"
+                    },
+                    {
+                        img: "https://placehold.co/600x420/fef9c3/854d0e?text=Healthy+%26+Long+Life",
+                        caption: "আল্লাহ আপনাদের সুস্থ ও ভালো রাখুন সারাজীবন ✨"
+                    }
+                ],
+                notes: [392.00, 493.88, 587.33, 659.25, 587.33, 493.88]
+            },
+            friends: {
+                bodyClass: "theme-friends",
+                badgeText: "🎉 বন্ধু-বান্ধব আড্ডা ও মজা টেমপ্লেট",
+                badgeClass: "inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800",
+                scriptText: "Happy Birthday Bestie",
+                scriptClass: "font-script text-3xl sm:text-4xl text-indigo-500",
+                headingText: "শুভ জন্মদিন দোস্ত / প্রিয় বন্ধু! 🎂",
+                headingClass: "font-stylish-bn text-3xl sm:text-5xl text-indigo-900 leading-snug",
+                tagline: "ট্রিট কিন্তু বাকি রাখা যাবে না! অনেক দোয়া আর ভালোবাসা বন্ধু।",
+                buttonClass: "inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-lg transition active:scale-95 cursor-pointer",
+                bannerClass: "rounded-3xl p-6 text-center text-white shadow-xl bg-gradient-to-r from-indigo-600 to-purple-600 space-y-3",
+                momentsKicker: "বন্ধুত্বের গল্প",
+                momentsTitle: "পাগলামি আর আড্ডার কিছু মুহূর্ত",
+                letterTitle: "বন্ধুর জন্য বিশেষ বার্তা",
+                letterTag: "বন্ধুত্ব চিরজীবী হোক 🤝",
+                defaultTo: "প্রিয় বন্ধু",
+                defaultFrom: "তোমার বন্ধু",
+                letterBody: "শুভ জন্মদিন বন্ধু! জীবনের কঠিন সময়েও তুই পাশে থাকিস বলেই সবকিছু অনেক সহজ মনে হয়।\n\nতোর সব স্বপ্ন পূরণ হোক, আর আজকের বার্থডে ট্রিটটা কিন্তু মিস করা যাবে না! 🎉🎂",
+                moments: [
+                    {
+                        img: "https://placehold.co/600x420/e0e7ff/3730a3?text=Best+Friends+Hangout",
+                        caption: "চায়ের কাপ থেকে শুরু করে সব আড্ডার সেরা সঙ্গী তুই ☕"
+                    },
+                    {
+                        img: "https://placehold.co/600x420/ede9fe/5b21b6?text=Crazy+Memories",
+                        caption: "আমাদের পাগলামি আর হাসির মুহূর্তগুলো অমূল্য 😂"
+                    },
+                    {
+                        img: "https://placehold.co/600x420/dbeafe/1e40af?text=Birthday+Treat+Time",
+                        caption: "জন্মদিনের সেরা ট্রিট-এর অপেক্ষায় রইলাম! 🎂🎁"
+                    }
+                ],
+                notes: [440.00, 554.37, 659.25, 880.00, 659.25, 554.37]
+            }
+        };
+
+        let currentKey = "lover";
+        let customToNameValue = "";
+        let customFromNameValue = "";
+        let customLetterValue = "";
+        let audioCtx = null;
+        let songTimer = null;
+        let isSongPlaying = false;
+        let footerTapCount = 0;
+        let footerTapTimer = null;
+
+        window.onload = function () {
+            const loadedFromUrl = loadTemplateFromUrlParam();
+            if (!loadedFromUrl) {
+                switchTemplate("lover", false);
+            }
+            refreshGeneratedLinkInput();
+        };
+
+        function handleFooterSecretClick() {
+            footerTapCount++;
+            clearTimeout(footerTapTimer);
+            if (footerTapCount >= 5) {
+                footerTapCount = 0;
+                const box = document.getElementById("quick-edit-box");
+                box.classList.remove("hidden");
+                box.scrollIntoView({ behavior: "smooth", block: "center" });
+                showToast("অ্যাডমিন প্যানেল খুলেছে! 🔓");
+            } else {
+                footerTapTimer = setTimeout(() => {
+                    footerTapCount = 0;
+                }, 1800);
+            }
+        }
+
+        function handleMomentPhotoUpload(event, index) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement("canvas");
+                    const maxDim = 800;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height) {
+                        if (width > maxDim) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        }
+                    } else {
+                        if (height > maxDim) {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const compressedUrl = canvas.toDataURL("image/jpeg", 0.72);
+
+                    if (templatesConfig[currentKey] && templatesConfig[currentKey].moments[index]) {
+                        templatesConfig[currentKey].moments[index].img = compressedUrl;
+                        switchTemplate(currentKey, false);
+                        showToast(`${index + 1} নম্বর ছবি হোম পেজে যুক্ত হয়েছে! 📸`);
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function encodeWishPayload(payload) {
+            const jsonStr = JSON.stringify(payload);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let binary = "";
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+
+        function decodeWishPayload(token) {
+            if (!token) return null;
+            const base64 = token.replace(/-/g, "+").replace(/_/g, "/");
+            const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
+            const binary = atob(padded);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            const jsonStr = new TextDecoder().decode(bytes);
+            return JSON.parse(jsonStr);
+        }
+
+        function buildShareableWishUrl() {
+            const cfg = templatesConfig[currentKey] || templatesConfig.lover;
+            const payload = {
+                cat: currentKey,
+                to: customToNameValue || cfg.defaultTo,
+                from: customFromNameValue || cfg.defaultFrom,
+                msg: customLetterValue || cfg.letterBody
+            };
+            const encoded = encodeWishPayload(payload);
+            const baseUrl = `${window.location.origin}${window.location.pathname}`;
+            return `${baseUrl}?wish=${encodeURIComponent(encoded)}`;
+        }
+
+        function refreshGeneratedLinkInput() {
+            const urlInput = document.getElementById("generated-share-url");
+            if (urlInput) {
+                urlInput.value = buildShareableWishUrl();
+            }
+        }
+
+        function updateAdminCategoryButtons(key) {
+            ["lover", "parents", "friends"].forEach(t => {
+                const btn = document.getElementById(`admin-cat-${t}`);
+                if (!btn) return;
+                if (t === key) {
+                    btn.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow transition active:scale-95 cursor-pointer";
+                } else if (t === "lover") {
+                    btn.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-100 text-rose-900 hover:bg-rose-200 transition active:scale-95 cursor-pointer";
+                } else if (t === "parents") {
+                    btn.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition active:scale-95 cursor-pointer";
+                } else {
+                    btn.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-100 text-indigo-900 hover:bg-indigo-200 transition active:scale-95 cursor-pointer";
+                }
+            });
+        }
+
+        function selectAdminCategory(key) {
+            customToNameValue = "";
+            customFromNameValue = "";
+            customLetterValue = "";
+            switchTemplate(key, true);
+        }
+
+        function loadTemplateFromUrlParam() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const wishParam = params.get("wish");
+                if (!wishParam) return false;
+                const data = decodeWishPayload(decodeURIComponent(wishParam));
+                if (!data || !data.cat || !templatesConfig[data.cat]) return false;
+
+                customToNameValue = typeof data.to === "string" ? data.to : "";
+                customFromNameValue = typeof data.from === "string" ? data.from : "";
+                customLetterValue = typeof data.msg === "string" ? data.msg : "";
+
+                switchTemplate(data.cat, false);
+                if (customToNameValue) {
+                    document.getElementById("main-heading").innerText = `শুভ জন্মদিন ${customToNameValue}! 🎂`;
+                }
+                if (customFromNameValue) {
+                    document.getElementById("sender-name-display").innerText = customFromNameValue;
+                }
+                if (customLetterValue) {
+                    document.getElementById("letter-body").innerText = customLetterValue;
+                }
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function switchTemplate(key, resetCustomInputs = true) {
+            if (!templatesConfig[key]) return;
+            currentKey = key;
+            const cfg = templatesConfig[key];
+
+            document.body.className = `${cfg.bodyClass} text-slate-800 min-h-screen flex flex-col justify-between`;
+            updateAdminCategoryButtons(key);
+
+            document.getElementById("template-badge").className = cfg.badgeClass;
+            document.getElementById("template-badge").innerText = cfg.badgeText;
+            document.getElementById("script-sub").className = cfg.scriptClass;
+            document.getElementById("script-sub").innerText = cfg.scriptText;
+            document.getElementById("main-heading").className = cfg.headingClass;
+            document.getElementById("main-heading").innerText = customToNameValue ? `শুভ জন্মদিন ${customToNameValue}! 🎂` : cfg.headingText;
+            document.getElementById("sub-tagline").innerText = cfg.tagline;
+            document.getElementById("song-btn-label").parentElement.className = cfg.buttonClass;
+            document.getElementById("share-banner").className = cfg.bannerClass;
+            document.getElementById("moments-kicker").innerText = cfg.momentsKicker;
+            document.getElementById("moments-title").innerText = cfg.momentsTitle;
+            document.getElementById("letter-title").innerText = cfg.letterTitle;
+            document.getElementById("letter-tag").innerText = cfg.letterTag;
+            document.getElementById("letter-body").innerText = customLetterValue || cfg.letterBody;
+            document.getElementById("sender-name-display").innerText = customFromNameValue || cfg.defaultFrom;
+
+            if (resetCustomInputs) {
+                document.getElementById("custom-to-name").value = customToNameValue || cfg.defaultTo;
+                document.getElementById("custom-from-name").value = customFromNameValue || cfg.defaultFrom;
+                document.getElementById("custom-letter").value = customLetterValue || cfg.letterBody;
+            } else {
+                document.getElementById("custom-to-name").value = customToNameValue || cfg.defaultTo;
+                document.getElementById("custom-from-name").value = customFromNameValue || cfg.defaultFrom;
+                document.getElementById("custom-letter").value = customLetterValue || cfg.letterBody;
+            }
+
+            // Render 3 moments cards
+            const listEl = document.getElementById("moments-list");
+            listEl.innerHTML = cfg.moments.map((m, i) => `
+                <div class="card-elevated bg-white p-3.5 sm:p-5 rounded-3xl border border-slate-200/70 space-y-3">
+                    <div class="rounded-2xl overflow-hidden bg-slate-100 aspect-[16/11]">
+                        <img src="${m.img}" alt="মোমেন্ট ${i + 1}" onerror="this.src='https://placehold.co/600x420/f1f5f9/334155?text=Birthday+Moment+${i + 1}'" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-center text-sm sm:text-base font-semibold text-slate-800">“${m.caption}”</p>
+                </div>
+            `).join("");
+
+            refreshGeneratedLinkInput();
+
+            if (isSongPlaying) {
+                startMelodyForCurrentTemplate();
+            }
+        }
+
+        function toggleQuickEdit() {
+            const box = document.getElementById("quick-edit-box");
+            box.classList.toggle("hidden");
+            refreshGeneratedLinkInput();
+        }
+
+        function applyCustomTemplateData() {
+            const toName = document.getElementById("custom-to-name").value.trim();
+            const fromName = document.getElementById("custom-from-name").value.trim();
+            const letterText = document.getElementById("custom-letter").value.trim();
+
+            customToNameValue = toName;
+            customFromNameValue = fromName;
+            customLetterValue = letterText;
+
+            if (toName) {
+                document.getElementById("main-heading").innerText = `শুভ জন্মদিন ${toName}! 🎂`;
+            }
+            if (fromName) {
+                document.getElementById("sender-name-display").innerText = fromName;
+            }
+            if (letterText) {
+                document.getElementById("letter-body").innerText = letterText;
+            }
+
+            const newUrl = buildShareableWishUrl();
+            document.getElementById("generated-share-url").value = newUrl;
+            try {
+                window.history.replaceState({}, "", newUrl);
+            } catch (e) {}
+
+            showToast("সেভ হয়েছে এবং আলাদা লিংক তৈরি হয়েছে! 🔗");
+        }
+
+        function copyGeneratedLink() {
+            const inputEl = document.getElementById("generated-share-url");
+            if (!inputEl) return;
+            inputEl.select();
+            inputEl.setSelectionRange(0, inputEl.value.length);
+            try {
+                document.execCommand("copy");
+            } catch (e) {}
+            showToast("লিংক কপি করা হয়েছে! এখন যাকে খুশি পাঠান 📋");
+        }
+
+        function startMelodyForCurrentTemplate() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!audioCtx) {
+                    audioCtx = new AudioCtx();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                if (songTimer) clearInterval(songTimer);
+
+                const notes = templatesConfig[currentKey].notes;
+                let step = 0;
+                const playSingle = () => {
+                    if (!isSongPlaying || !audioCtx) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.value = notes[step % notes.length];
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.7);
+                    step++;
+                };
+
+                isSongPlaying = true;
+                playSingle();
+                songTimer = setInterval(playSingle, 750);
+                document.getElementById("song-btn-icon").className = "fas fa-volume-up animate-pulse";
+                document.getElementById("song-btn-label").innerText = "ছোট্ট গানটি বাজছে...";
+            } catch (e) {}
+        }
+
+        function celebrateAndPlaySong() {
+            startMelodyForCurrentTemplate();
+            if (typeof confetti === "function") {
+                confetti({
+                    particleCount: 70,
+                    spread: 70,
+                    origin: { y: 0.65 }
+                });
+            }
+            showToast("🎵 জন্মদিনের ছোট্ট গান বাজছে!");
+        }
+
+        function shareWishOnWhatsApp(event) {
+            const heading = document.getElementById("main-heading").innerText;
+            const letter = document.getElementById("letter-body").innerText;
+            const sender = document.getElementById("sender-name-display").innerText;
+            const shareLink = buildShareableWishUrl();
+            const msg = `${heading}\n\n${letter}\n\nলিংক: ${shareLink}\n— ${sender}`;
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+            document.getElementById("wa-share-btn").href = url;
+
+            if (window.self !== window.top) {
+                event.preventDefault();
+                window.open(url, "_blank", "noopener,noreferrer") || (window.top.location.href = url);
+                return false;
+            }
+            return true;
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById("toast-box");
+            toast.innerText = text;
+            toast.classList.remove("opacity-0");
+            setTimeout(() => {
+                toast.classList.add("opacity-0");
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
